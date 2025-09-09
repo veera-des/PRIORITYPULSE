@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Task Manager</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <div class="container topbar">
+      <h1>🎯PriorityPulse</h1>
+      <div class="progress-wrap">
+        <div class="progress" aria-label="Overall progress">
+          <span id="progressBar"></span>
+        </div>
+        <div class="kpis">
+          <span id="kpiCount">0/0 completed</span>
+          <span id="kpiPercent">0%</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="container">
+    <div class="grid">
+      <!-- Left: Create / Edit Form -->
+      <section class="card" aria-labelledby="formTitle">
+        <div class="head"><h3 id="formTitle">Add Task</h3></div>
+        <div class="content">
+          <form id="taskForm">
+            <div class="row">
+              <div>
+                <label for="title">Title</label>
+                <input id="title" name="title" placeholder="e.g., Math Assignment 3" required />
+              </div>
+              <div>
+                <label for="deadline">Deadline</label>
+                <input id="deadline" name="deadline" type="date" required />
+              </div>
+            </div>
+            <div style="margin-top:10px">
+              <label for="desc">Description</label>
+              <textarea id="desc" name="desc" placeholder="Short notes…"></textarea>
+            </div>
+            <div class="row" style="margin-top:10px">
+              <div>
+                <label for="status">Status</label>
+                <select id="status" name="status">
+                  <option>Pending</option>
+                  <option>In Progress</option>
+                  <option>Completed</option>
+                </select>
+              </div>
+              <div>
+                <label for="category">Category (optional)</label>
+                <input id="category" name="category" placeholder="Exam / Project / Personal" />
+              </div>
+            </div>
+            <div class="actions">
+              <button type="submit" id="submitBtn">Add Task</button>
+              <button type="button" id="resetBtn" class="secondary">Reset</button>
+              <button type="button" id="demoBtn" class="ghost">Add demo data</button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- Right: List / Calendar Tabs -->
+      <section class="card">
+        <div class="head">
+          <div class="tabs" role="tablist">
+            <button class="tab active" id="tab-list" aria-selected="true">Task List</button>
+            <button class="tab" id="tab-cal" aria-selected="false">Calendar</button>
+          </div>
+          <div class="controls">
+            <span class="chip"><input id="search" placeholder="Search by title…" /></span>
+            <span class="chip">
+              <label for="filter" class="sr-only">Filter</label>
+              <select id="filter">
+                <option value="all">All</option>
+                <option value="Pending">Pending</option>
+                <option value="In Progress">In Progress</option>
+                <option value="Completed">Completed</option>
+                <option value="overdue">Overdue</option>
+              </select>
+            </span>
+            <span class="chip">
+              <label for="sort" class="sr-only">Sort</label>
+              <select id="sort">
+                <option value="deadline-asc">Deadline ↑</option>
+                <option value="deadline-desc">Deadline ↓</option>
+                <option value="status">Status</option>
+                <option value="title">Title</option>
+              </select>
+            </span>
+          </div>
+        </div>
+        <div class="content" id="panel-list" role="tabpanel" aria-labelledby="tab-list">
+          <div class="list" id="taskList"></div>
+        </div>
+        <div class="content" id="panel-cal" role="tabpanel" aria-labelledby="tab-cal" hidden>
+          <div class="cal-nav" style="margin-bottom:10px">
+            <button class="secondary" id="prevMonth">◀</button>
+            <strong id="monthLabel">September 2025</strong>
+            <button class="secondary" id="nextMonth">▶</button>
+          </div>
+          <div class="cal-head">
+            <div>Sun</div><div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div>
+          </div>
+          <div class="calendar" id="calendar"></div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <template id="taskTemplate">
+    <div class="task">
+      <div>
+        <h4 class="title"></h4>
+        <div class="meta">
+          <span class="tag deadline"></span>
+          <span class="tag status"></span>
+          <span class="tag cat" hidden></span>
+        </div>
+        <p class="desc" style="margin:10px 0 0 0; color:#cbd5e1"></p>
+      </div>
+      <div class="btns">
+        <button class="secondary edit">Edit</button>
+        <button class="secondary advance">Next ▶</button>
+        <button class="secondary complete">✔</button>
+        <button class="secondary danger delete" style="border-color:rgba(239,68,68,.4); color:#fecaca">Delete</button>
+      </div>
+    </div>
+  </template>
+
+  <script src="script.js"></script>
+</body>
+</html>
